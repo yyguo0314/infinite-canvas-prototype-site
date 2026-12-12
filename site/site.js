@@ -81,7 +81,7 @@
       clearTimeout(timer);
       label.textContent = '已复制';
       icon.setAttribute('href', '#i-check');
-      notify(button.dataset.copy === 'first-prompt' ? '提示词已复制' : '安装命令已复制');
+      notify(button.dataset.copy === 'first-prompt' ? '提示词已复制' : '命令已复制');
       timer = setTimeout(() => {
         label.textContent = original;
         icon.setAttribute('href', '#i-copy');

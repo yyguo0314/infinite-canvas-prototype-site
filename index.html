@@ -50,7 +50,7 @@
       <nav id="navigation" aria-label="主导航">
         <a href="#demo">交互演示</a>
         <a href="#features">核心功能</a>
-        <a href="#install">快速安装</a>
+        <a href="#install">安装与更新</a>
         <a href="#changelog">更新日志</a>
         <a href="#faq">常见问题</a>
       </nav>
@@ -166,8 +166,8 @@
     <section class="install" id="install" aria-labelledby="install-title">
       <div class="wrap install-inner">
         <div class="install-lead">
-          <h2 id="install-title">快速安装</h2>
-          <p>下载并解压安装包。选择你的 AI 助手，在包含 <code>SKILL.md</code> 的目录里打开终端。</p>
+          <h2 id="install-title">安装与更新</h2>
+          <p>选择你的 AI 助手，在终端运行命令即可全局安装。以后用同一条命令更新。</p>
           <a class="btn primary" href="https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 Skill 压缩包</a>
         </div>
         <div class="setup">
@@ -177,10 +177,10 @@
             <button type="button" data-agent="cursor" aria-pressed="false"><img src="site/images/cursor.svg" alt="">Cursor</button>
           </div>
           <div class="command">
-            <code id="install-command">npx skills add . -g <span>-a codex --copy</span></code>
-            <button type="button" data-copy="install-command" aria-label="复制安装命令"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button>
+            <code id="install-command">npx skills@latest add https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip -g <span>-a codex --copy</span></code>
+            <button type="button" data-copy="install-command" aria-label="复制安装与更新命令"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button>
           </div>
-          <p class="hint">使用 npx 全局安装需要 Node.js。也可选择<a href="#manual">手动安装</a>。</p>
+          <p class="hint">运行命令需要 Node.js 22.20.0 或更高版本。也可选择<a href="#manual">手动安装</a>。</p>
           <h3>新开一个对话，试试这条提示词</h3>
           <div class="prompt">
             <p id="first-prompt">使用 infinite-canvas-prototype，帮我做一个旅行 App 的交互原型。包含探索首页、目的地详情和我的收藏。支持搜索和分类筛选，收藏与取消收藏要在三个页面同步。交付一个能直接用浏览器打开的 HTML 文件。</p>
@@ -191,8 +191,18 @@
     </section>
 
     <section class="wrap changelog" id="changelog" aria-labelledby="changelog-title">
-      <h2 id="changelog-title">更新日志</h2>
+      <div>
+        <h2 id="changelog-title">更新日志</h2>
+        <p class="hint"><a href="https://github.com/yyguo0314/infinite-canvas-prototype/releases">查看历史版本和安装包</a></p>
+      </div>
       <ol class="timeline">
+        <li>
+          <h3><span id="skill-version">v1.0.0（待发布）</span> · 流程筛选与多尺寸预览</h3>
+          <ul>
+            <li>在画布中选择一条业务流程，其他连线会淡化，方便逐步核对页面跳转。</li>
+            <li>单屏预览支持切换手机尺寸和网页断点，可直接检查文字换行和按钮间距。</li>
+          </ul>
+        </li>
         <li>
           <time datetime="2026-12-12">2026 年 12 月 12 日</time>
           <h3>画布分组与流程导览</h3>
@@ -224,10 +234,10 @@
           <p>适合需要验证产品流程的产品经理、设计师和开发者。告诉 AI 助手需要哪些页面、点击后会发生什么，就能生成可操作的原型。</p>
         </details>
         <details id="manual">
-          <summary>如何手动安装？</summary>
+          <summary>如何手动安装或更新？</summary>
           <p>把解压后的 <code>infinite-canvas-prototype</code> 整个文件夹放进对应的全局技能目录。确认文件夹内直接包含 <code>SKILL.md</code>、<code>assets/</code> 和 <code>scripts/</code>，再重新打开助手。</p>
           <dl><dt>Codex</dt><dd><code>~/.agents/skills/</code></dd><dt>Claude Code</dt><dd><code>~/.claude/skills/</code></dd><dt>Cursor</dt><dd><code>~/.cursor/skills/</code></dd></dl>
-          <p>手动复制无需 npx。生成原型时，内嵌组件的脚本需要 Node.js。</p>
+          <p>更新时，先备份自己的改动，再用新版文件夹替换旧版。从 v1.0.0 起，可在 <code>SKILL.md</code> 开头的 <code>metadata.version</code> 查看版本。生成原型时，内嵌组件的脚本需要 Node.js。</p>
         </details>
         <details>
           <summary>查看原型也需要安装 Skill 吗？</summary>

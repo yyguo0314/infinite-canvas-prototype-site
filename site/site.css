@@ -239,11 +239,11 @@ footer .icon { width: 16px; height: 16px; stroke-width: 2; }
 .command, .prompt { padding: 19px 23px; margin-top: 14px; border-radius: 13px; }
 .command { display: flex; align-items: center; gap: 16px; justify-content: space-between; background: #1c1b26; color: white; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
-.command code { color: #f6f4ff; line-height: 1.65; }
+.command code { min-width: 0; color: #f6f4ff; line-height: 1.65; }
 .command code span, .hint a { white-space: nowrap; }
 .command code, .prompt > p { user-select: all; }
 [data-copy] { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; white-space: nowrap; font-weight: 550; min-height: 34px; }
-.command button { padding: 0 11px; border-radius: 7px; background: #ffffff15; color: white; }
+.command button { flex: none; padding: 0 11px; border-radius: 7px; background: #ffffff15; color: white; }
 .command button:hover { background: #ffffff27; }
 .hint { font-size: 14px; color: var(--muted); margin-top: 13px; line-height: 1.65; }
 .hint a { color: var(--deep); text-decoration: underline; }
@@ -277,8 +277,9 @@ h3 { font-size: 19px; margin-top: 32px; }
 }
 .timeline > li:first-child::after { background: var(--purple); border-color: var(--purple); }
 .timeline time { color: var(--muted); font-size: 14px; font-weight: 600; line-height: 25px; font-variant-numeric: tabular-nums; }
-.timeline > li:first-child time { color: var(--deep); }
+.timeline > li:first-child :is(time, #skill-version) { color: var(--deep); }
 .timeline h3 { margin: 7px 0 10px; font-size: 21px; }
+.timeline h3:first-child { margin-top: 0; }
 .timeline ul { display: grid; gap: 6px; padding-left: 1.15em; list-style: disc; color: var(--muted); line-height: 1.75; }
 .timeline li::marker { color: #aaa4bf; }
 #manual { scroll-margin-top: 24px; }
