@@ -1,19 +1,8 @@
 # Infinite Canvas 官网
 
-在浏览器中打开根目录的 [index.html](../index.html) 即可预览。网站使用相对路径，字体、图片及脚本均随项目提供，无需构建或启动服务。
+首次本地预览前，在仓库根目录执行 `sh site/sync-demo.sh`，再打开 [index.html](../index.html)。更新本地演示时重新执行该命令。
 
-## 更新安装包
-
-在仓库根目录执行下列命令。打包使用系统的 `zip`，校验使用 `unzip` 和 `diff`。
-
-```sh
-sh site/package-skill.sh
-sh site/package-skill.sh --check
-```
-
-修改 [SKILL.md](../SKILL.md)、[交互组件](../assets/) 或 [内嵌脚本](../scripts/inline-assets.mjs) 后需重新打包。安装包仅包含上述三项。官网只演示旅行 App，修改官网或旅行演示无需重新打包。
-
-安装命令在 [site.js](site.js) 和 [首页](../index.html) 中使用解压目录作为来源。日后有公开仓库时，可在此替换命令来源并同步安装步骤。静态托管时，保留根目录的 `index.html`、`SKILL.md`、`assets/flows.css`、`assets/flows.js` 和 `site/` 的相对位置。
+安装包由 [主仓库](https://github.com/yyguo0314/infinite-canvas-prototype) 发布。下载按钮直接指向最新 Release。官网推送到 main 时，GitHub Actions 从安装包提取 flows.css 和 flows.js，随官网一起部署到 Pages。每小时第 23 分钟检查一次组件变化，有变化才重新部署。也可以手动运行 Publish website。
 
 ## 素材
 
