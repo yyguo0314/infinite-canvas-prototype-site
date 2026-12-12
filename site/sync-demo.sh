@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-name=infinite-canvas-prototype
+name=prototype-design
 repo="yyguo0314/$name"
 releases="https://github.com/$repo/releases"
 

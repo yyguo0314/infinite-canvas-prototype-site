@@ -1,18 +1,18 @@
-# Infinite Canvas 官网
+# [Prototype Design 官网](https://yyguo0314.github.io/prototype-design-site/)
 
 首次本地预览前，在仓库根目录执行 `sh site/sync-demo.sh`，再打开 [index.html](../index.html)。同步需要 curl、Python 3 和 unzip。需要更新本地演示或更新日志时，重新执行该命令。
 
-顶部「安装 Skill」和首页「快速安装」都跳转到「安装与更新」。需要 ZIP 时，点击命令下方的「手动安装」，在展开的说明中下载 [主仓库](https://github.com/yyguo0314/infinite-canvas-prototype) 最新 Release 的压缩包。
+顶部「安装 Skill」和首页「快速安装」都跳转到「安装与更新」。需要 ZIP 时，点击命令下方的「手动安装」，在展开的说明中下载 [主仓库](https://github.com/yyguo0314/prototype-design) 最新 Release 的压缩包。
 
 ## 更新日志同步
 
-官网推送到 main 或手动运行 Publish website 时，GitHub Actions 会同步 [主仓库 Releases](https://github.com/yyguo0314/infinite-canvas-prototype/releases) 并部署。每小时第 23 分钟也会检查一次，仅在发布记录或演示组件变化时重新部署。只修改发布说明也会触发更新。同步失败时不会覆盖已部署的页面。
+官网推送到 main 或手动运行 Publish website 时，GitHub Actions 会同步 [主仓库 Releases](https://github.com/yyguo0314/prototype-design/releases) 并部署。每小时第 23 分钟也会检查一次，仅在发布记录或演示组件变化时重新部署。只修改发布说明也会触发更新。同步失败时不会覆盖已部署的页面。
 
 `site/sync-demo.sh` 在构建时读取 GitHub Releases API，以 GitHub 标记的 Latest 为首条，再按发布时间倒序展示最多 4 个其他正式版本。补发旧版不会挤掉 Latest，草稿和预发布版本不展示。
 
 同一份 Release 正文使用 `## 简体中文` 和 `## English` 两个二级标题，段内小标题从三级开始。官网按当前语言显示对应段落，切换语言时同步更新正文和日期。缺少对应段落的旧版说明会显示原始 Release 链接。补译时直接编辑该版本的 GitHub Release 正文即可，无需重打标签或重新打包。
 
-脚本从同一版本的 ZIP 提取 `flows.css` 和 `flows.js`，将发布记录写入 `assets/releases.js`。这三个文件由构建生成，无需提交。访客浏览器只读取站内文件。
+脚本下载同一版本的 `prototype-design.zip`，从包内的 `prototype-design/assets/` 提取 `flows.css` 和 `flows.js`，并将发布记录写入 `assets/releases.js`。这三个文件由构建生成，无需提交。访客浏览器只读取站内文件。
 
 ## 中英文切换
 

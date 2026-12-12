@@ -36,7 +36,7 @@ jobs:
           node --check assets/flows.js
           node --check assets/releases.js
           if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
-            base=https://yyguo0314.github.io/infinite-canvas-prototype-site
+            base=https://yyguo0314.github.io/prototype-design-site
             if curl -fsS "$base/assets/flows.js" | cmp -s - assets/flows.js &&
                curl -fsS "$base/assets/flows.css" | cmp -s - assets/flows.css &&
                curl -fsS "$base/assets/releases.js" | cmp -s - assets/releases.js; then

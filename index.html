@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title data-en="Infinite Canvas — Interactive prototyping skill for AI assistants">Infinite Canvas — 无限画布交互原型 Skill</title>
-  <meta name="description" content="用 Infinite Canvas 让 Codex、Claude Code 和 Cursor 生成可交互的单文件 HTML 原型。体验旅行 App，观看如何在原型上写批注、复制给 AI 并核对修改结果。"
-        data-en-content="Build interactive HTML prototypes with Codex, Claude Code, or Cursor. Try the travel app and see how to annotate a prototype, send feedback to AI, and check the changes.">
+  <title data-en="Prototype Design — Interactive prototyping skill for AI assistants">Prototype Design — AI 交互原型设计 Skill</title>
+  <meta name="description" content="用 Prototype Design 让 Codex、Claude Code 和 Cursor 在无限画布上生成可交互的单文件 HTML 原型。体验旅行 App，观看如何在原型上写批注、复制给 AI 并核对修改结果。"
+        data-en-content="Use Prototype Design with Codex, Claude Code, or Cursor to build interactive HTML prototypes. Try the travel app and see how to annotate a prototype, send feedback to AI, and check the changes.">
+  <link rel="canonical" href="https://yyguo0314.github.io/prototype-design-site/">
   <link rel="icon" href="site/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="site/fonts/display.woff2" crossorigin>
   <link rel="stylesheet" href="assets/flows.css">
@@ -49,14 +50,14 @@
   </svg>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a href="#top" class="brand"><img src="site/mark.svg" width="40" height="30" alt="">Infinite Canvas</a>
+      <a href="#top" class="brand"><img src="site/mark.svg" width="40" height="30" alt="">Prototype Design</a>
       <nav id="navigation" aria-label="主导航" data-en-aria-label="Main navigation">
         <a href="#demo" data-en="Demo">交互演示</a>
         <a href="#features" data-en="Features">核心功能</a>
         <a href="#install" data-en="Install">安装与更新</a>
         <a href="#changelog" data-en="Changelog">更新日志</a>
         <a href="#faq" data-en="FAQ">常见问题</a>
-        <a href="https://github.com/yyguo0314/infinite-canvas-prototype" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a href="https://github.com/yyguo0314/prototype-design" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
       </nav>
       <div class="topbar-actions">
         <label class="language" hidden>
@@ -219,13 +220,13 @@
             <button type="button" data-agent="cursor" aria-pressed="false"><img src="site/images/cursor.svg" alt="">Cursor</button>
           </div>
           <div class="command">
-            <code id="install-command">npx skills@latest add https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip -g <span>-a codex --copy</span></code>
+            <code id="install-command">npx skills@latest add https://github.com/yyguo0314/prototype-design/releases/latest/download/prototype-design.zip -g <span>-a codex --copy</span></code>
             <button type="button" data-copy="install-command" aria-label="复制安装与更新命令" data-en-aria-label="Copy the install and update command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button>
           </div>
           <p class="hint"><span data-en="This command requires Node.js 22.20.0 or later. You can also ">运行命令需要 Node.js 22.20.0 或更高版本。也可选择</span><a href="#manual" data-en="install manually">手动安装</a><span data-en=".">。</span></p>
           <h3 data-en="Try this prompt in a new chat">新开一个对话，试试这条提示词</h3>
           <div class="prompt">
-            <p id="first-prompt" data-en="Use infinite-canvas-prototype to build an interactive travel app prototype with three screens — Explore, Destination details, and Saved places. Include search and category filters. When I save or remove a place, update all three screens. Deliver a single HTML file I can open directly in a browser.">使用 infinite-canvas-prototype，帮我做一个旅行 App 的交互原型。包含探索首页、目的地详情和我的收藏。支持搜索和分类筛选，收藏与取消收藏要在三个页面同步。交付一个能直接用浏览器打开的 HTML 文件。</p>
+            <p id="first-prompt" data-en="Use prototype-design to build an interactive travel app prototype with three screens — Explore, Destination details, and Saved places. Include search and category filters. When I save or remove a place, update all three screens. Deliver a single HTML file I can open directly in a browser.">使用 prototype-design，帮我做一个旅行 App 的交互原型。包含探索首页、目的地详情和我的收藏。支持搜索和分类筛选，收藏与取消收藏要在三个页面同步。交付一个能直接用浏览器打开的 HTML 文件。</p>
             <button type="button" data-copy="first-prompt" aria-label="复制提示词" data-en-aria-label="Copy prompt"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制提示词</span></button>
           </div>
         </div>
@@ -235,7 +236,7 @@
     <section class="wrap changelog" id="changelog" aria-labelledby="changelog-title">
       <div>
         <h2 id="changelog-title" data-en="Changelog">更新日志</h2>
-        <p class="hint"><a href="https://github.com/yyguo0314/infinite-canvas-prototype/releases" data-en="Browse releases and downloads">查看历史版本和安装包</a></p>
+        <p class="hint"><a href="https://github.com/yyguo0314/prototype-design/releases" data-en="Browse releases and downloads">查看历史版本和安装包</a></p>
       </div>
       <div>
         <p class="hint" id="release-status" role="status"></p>
@@ -252,8 +253,8 @@
         </details>
         <details id="manual">
           <summary data-en="How do I install or update the skill manually?">如何手动安装或更新？</summary>
-          <a class="btn primary" href="https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download skill ZIP">下载 Skill 压缩包（ZIP）</span></a>
-          <p><span data-en="Move the entire extracted ">把解压后的 </span><code>infinite-canvas-prototype</code><span data-en=" folder into your assistant’s global skills directory. Make sure the folder directly contains "> 整个文件夹放进对应的全局技能目录。确认文件夹内直接包含 </span><code>SKILL.md</code><span data-en=", ">、</span><code>assets/</code><span data-en=", and "> 和 </span><code>scripts/</code><span data-en=", then restart your assistant.">，再重新打开助手。</span></p>
+          <a class="btn primary" href="https://github.com/yyguo0314/prototype-design/releases/latest/download/prototype-design.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download skill ZIP">下载 Skill 压缩包（ZIP）</span></a>
+          <p><span data-en="Move the entire extracted ">把解压后的 </span><code>prototype-design</code><span data-en=" folder into your assistant’s global skills directory. Make sure the folder directly contains "> 整个文件夹放进对应的全局技能目录。确认文件夹内直接包含 </span><code>SKILL.md</code><span data-en=", ">、</span><code>assets/</code><span data-en=", and "> 和 </span><code>scripts/</code><span data-en=", then restart your assistant.">，再重新打开助手。</span></p>
           <dl><dt>Codex</dt><dd><code>~/.agents/skills/</code></dd><dt>Claude Code</dt><dd><code>~/.claude/skills/</code></dd><dt>Cursor</dt><dd><code>~/.cursor/skills/</code></dd></dl>
           <p><span data-en="To update, back up your changes and replace the old folder with the new one. Open ">更新时，先备份自己的改动，再用新版文件夹替换旧版。可在 </span><code>SKILL.md</code><span data-en=" and check "> 开头的 </span><code>metadata.version</code><span data-en=" at the top for the version. The script that embeds components during prototyping requires Node.js."> 查看版本。生成原型时，内嵌组件的脚本需要 Node.js。</span></p>
         </details>
@@ -269,9 +270,9 @@
     </section>
   </main>
   <footer class="wrap">
-    <a href="#top" class="brand"><img src="site/mark.svg" width="32" height="24" alt="">Infinite Canvas</a>
-    <a href="https://github.com/yyguo0314/infinite-canvas-prototype" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
-    <a href="https://github.com/yyguo0314/infinite-canvas-prototype/blob/main/SKILL.md" target="_blank" rel="noopener">SKILL.md <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+    <a href="#top" class="brand"><img src="site/mark.svg" width="32" height="24" alt="">Prototype Design</a>
+    <a href="https://github.com/yyguo0314/prototype-design" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+    <a href="https://github.com/yyguo0314/prototype-design/blob/main/SKILL.md" target="_blank" rel="noopener">SKILL.md <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
     <a href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
   </footer>
   <div id="notice" role="status" aria-live="polite" hidden></div>

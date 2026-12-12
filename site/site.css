@@ -358,7 +358,7 @@ footer a:hover:not(.brand) { color: var(--deep); }
   color: white;
   font-size: 14px;
 }
-@media (max-width: 1160px) {
+@media (max-width: 1240px) {
   .topbar-inner { display: flex; justify-content: space-between; }
   .topbar-actions { gap: 10px; }
   #navigation { gap: clamp(16px, 2vw, 22px); }
