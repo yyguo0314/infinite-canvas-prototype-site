@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Infinite Canvas — 无限画布交互原型 Skill</title>
-  <meta name="description" content="用 Infinite Canvas 让 Codex、Claude Code 和 Cursor 生成可交互的单文件 HTML 原型。通过旅行 App 体验画布连线、单屏预览和跨页同步，下载 Skill 开始创作。">
+  <meta name="description" content="用 Infinite Canvas 让 Codex、Claude Code 和 Cursor 生成可交互的单文件 HTML 原型。体验旅行 App，观看如何在原型上写批注、复制给 AI 并核对修改结果。">
   <link rel="icon" href="site/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="site/fonts/display.woff2" crossorigin>
   <link rel="stylesheet" href="assets/flows.css">
@@ -53,6 +53,7 @@
         <a href="#install">安装与更新</a>
         <a href="#changelog">更新日志</a>
         <a href="#faq">常见问题</a>
+        <a href="https://github.com/yyguo0314/infinite-canvas-prototype" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
       </nav>
       <a class="btn dark" href="https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip" data-download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 Skill</a>
       <button type="button" class="menu-btn" aria-controls="navigation" aria-expanded="false" aria-label="打开导航"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -65,7 +66,8 @@
         <p>专为 AI 助手打造的无限画布 Skill。<span>一个 HTML 文件，就能演示完整流程。</span></p>
         <div class="hero-buttons">
           <a class="btn primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>快速安装</a>
-          <a class="btn outline" href="#demo" data-tour><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>体验演示</a>
+          <a class="btn outline" href="#demo" data-tour><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>体验演示</a>
+          <a class="watch" href="#feedback-video"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>看 AI 按批注改稿</a>
         </div>
         <ul class="compatibility" aria-label="支持的 AI 编程助手">
           <li><img src="site/images/codex.svg" alt="">Codex</li>
@@ -138,6 +140,29 @@
         <noscript>请启用 JavaScript 体验交互演示。仍可直接下载 Skill。</noscript>
       </section>
     </div>
+
+    <section class="wrap feedback" id="feedback" aria-labelledby="feedback-title">
+      <div class="feedback-guide">
+        <h2 id="feedback-title">让 AI 按批注改稿</h2>
+        <ol id="feedback-steps">
+          <li>在生成的原型里点「批注」或按 <kbd>A</kbd>。选中「加入收藏」，写下要求并保存。</li>
+          <li>打开「批注记录」，点「复制给 AI」。</li>
+          <li>用 AI 助手打开原型文件，在对话里粘贴批注并发送。</li>
+          <li>在新版原型里点「收藏此地」，确认换成红色按钮后仍能收藏。</li>
+        </ol>
+      </div>
+      <div class="player">
+        <video id="feedback-video" controls playsinline preload="none" width="1920" height="1080"
+               aria-labelledby="feedback-title" aria-describedby="feedback-steps"
+               poster="site/media/annotation-to-ai.webp" src="site/media/annotation-to-ai.mp4">
+          <a href="site/media/annotation-to-ai.mp4">下载批注改稿演示视频</a>
+        </video>
+        <button type="button" class="play-video" aria-label="播放批注改稿演示，25 秒" aria-controls="feedback-video" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+          <span>0:25</span>
+        </button>
+      </div>
+    </section>
 
     <section class="wrap features" id="features" aria-labelledby="feature-title">
       <div>
@@ -245,13 +270,14 @@
         </details>
         <details>
           <summary>能在已有原型上继续修改吗？</summary>
-          <p>可以。把原型文件交给 AI 助手，说明要改动的页面和交互。例如「在旅行 App 的收藏页增加按国家筛选，保留原来的列表和网格切换」。</p>
+          <p>可以。用 AI 助手打开原型文件，把从「批注记录」复制的内容粘贴到对话里并发送。批注会带上页面和元素信息，方便助手找到要改的位置。<a href="#feedback-video">观看批注改稿演示</a>。</p>
         </details>
       </div>
     </section>
   </main>
   <footer class="wrap">
     <a href="#top" class="brand"><img src="site/mark.svg" width="32" height="24" alt="">Infinite Canvas</a>
+    <a href="https://github.com/yyguo0314/infinite-canvas-prototype" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
     <a href="https://github.com/yyguo0314/infinite-canvas-prototype/blob/main/SKILL.md" target="_blank" rel="noopener">SKILL.md <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
     <a href="#top">回到顶部 <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
   </footer>

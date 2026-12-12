@@ -44,6 +44,23 @@
     dismiss = setTimeout(() => { notice.hidden = true; }, 2400);
   }
 
+  const video = document.querySelector('#feedback-video');
+  const playButton = document.querySelector('.play-video');
+  // Leave native controls available when JavaScript is disabled.
+  video.controls = false;
+  playButton.hidden = false;
+  function playFeedback(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    playButton.hidden = true;
+    video.controls = true;
+    video.focus({ preventScroll: true });
+    video.play().catch(error => {
+      if (error.name !== 'AbortError') notify('未能播放视频，请使用播放器重试');
+    });
+  }
+  playButton.addEventListener('click', playFeedback);
+  document.querySelectorAll('a[href="#feedback-video"]').forEach(link => link.addEventListener('click', playFeedback));
+
   agents.forEach(button => button.addEventListener('click', () => {
     agents.forEach(agent => agent.setAttribute('aria-pressed', String(button === agent)));
     command.querySelector('span').textContent = `-a ${button.dataset.agent} --copy`;
