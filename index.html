@@ -67,7 +67,7 @@
             <option value="en" lang="en">English</option>
           </select>
         </label>
-        <a class="btn dark" href="https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip" data-download aria-label="下载 Skill" data-en-aria-label="Download skill"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download skill">下载 Skill</span></a>
+        <a class="btn dark" href="#install" aria-label="安装 Skill" data-en-aria-label="Install skill"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Install skill">安装 Skill</span></a>
       </div>
       <button type="button" class="menu-btn" aria-controls="navigation" aria-expanded="false" aria-label="打开导航"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
@@ -153,7 +153,7 @@
           </div>
           <button type="button" class="reset" aria-label="重置旅行演示" data-en-aria-label="Reset travel demo" title="重置演示" data-en-title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
         </div>
-        <noscript>请启用 JavaScript 体验交互演示。仍可直接下载 Skill。</noscript>
+        <noscript>请启用 JavaScript 体验交互演示。仍可在「手动安装」中下载 Skill 压缩包。</noscript>
       </section>
     </div>
 
@@ -210,7 +210,6 @@
         <div class="install-lead">
           <h2 id="install-title" data-en="Install and update">安装与更新</h2>
           <p data-en="Choose your AI assistant and run the command in a terminal to install the skill globally. Run it again to update.">选择你的 AI 助手，在终端运行命令即可全局安装。以后用同一条命令更新。</p>
-          <a class="btn primary" href="https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download skill ZIP">下载 Skill 压缩包</span></a>
         </div>
         <div class="setup">
           <div class="agents" role="group" aria-label="选择 AI 助手" data-en-aria-label="Choose an AI assistant">
@@ -277,6 +276,7 @@
         </details>
         <details id="manual">
           <summary data-en="How do I install or update the skill manually?">如何手动安装或更新？</summary>
+          <a class="btn primary" href="https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download skill ZIP">下载 Skill 压缩包（ZIP）</span></a>
           <p><span data-en="Move the entire extracted ">把解压后的 </span><code>infinite-canvas-prototype</code><span data-en=" folder into your assistant’s global skills directory. Make sure the folder directly contains "> 整个文件夹放进对应的全局技能目录。确认文件夹内直接包含 </span><code>SKILL.md</code><span data-en=", ">、</span><code>assets/</code><span data-en=", and "> 和 </span><code>scripts/</code><span data-en=", then restart your assistant.">，再重新打开助手。</span></p>
           <dl><dt>Codex</dt><dd><code>~/.agents/skills/</code></dd><dt>Claude Code</dt><dd><code>~/.claude/skills/</code></dd><dt>Cursor</dt><dd><code>~/.cursor/skills/</code></dd></dl>
           <p><span data-en="To update, back up your changes and replace the old folder with the new one. Starting with v1.0.0, open ">更新时，先备份自己的改动，再用新版文件夹替换旧版。从 v1.0.0 起，可在 </span><code>SKILL.md</code><span data-en=" and check "> 开头的 </span><code>metadata.version</code><span data-en=" at the top for the version. The script that embeds components during prototyping requires Node.js."> 查看版本。生成原型时，内嵌组件的脚本需要 Node.js。</span></p>

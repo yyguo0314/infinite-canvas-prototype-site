@@ -63,9 +63,6 @@
       trigger.focus();
     }
   });
-  document.querySelector('[data-download]').addEventListener('click', () => {
-    document.querySelector('#install').scrollIntoView();
-  });
   const manual = document.querySelector('#manual');
   if (location.hash === '#manual') manual.open = true;
   document.querySelector('a[href="#manual"]').addEventListener('click', () => { manual.open = true; });

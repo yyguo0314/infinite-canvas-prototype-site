@@ -2,7 +2,9 @@
 
 首次本地预览前，在仓库根目录执行 `sh site/sync-demo.sh`，再打开 [index.html](../index.html)。更新本地演示时重新执行该命令。
 
-安装包由 [主仓库](https://github.com/yyguo0314/infinite-canvas-prototype) 发布。下载按钮直接指向最新 Release。官网推送到 main 时，GitHub Actions 从安装包提取 flows.css 和 flows.js，随官网一起部署到 Pages。每小时第 23 分钟检查一次组件变化，有变化才重新部署。也可以手动运行 Publish website。
+顶部「安装 Skill」和首页「快速安装」都跳转到「安装与更新」。需要 ZIP 时，点击命令下方的「手动安装」，在展开的说明中下载 [主仓库](https://github.com/yyguo0314/infinite-canvas-prototype) 最新 Release 的压缩包。
+
+官网推送到 main 时，GitHub Actions 从安装包提取 flows.css 和 flows.js，随官网一起部署到 Pages。每小时第 23 分钟检查一次组件变化，有变化才重新部署。也可以手动运行 Publish website。
 
 ## 中英文切换
 

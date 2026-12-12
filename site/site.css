@@ -270,7 +270,6 @@ details p { padding: 0 24px 23px 0; }
 footer .icon { width: 16px; height: 16px; stroke-width: 2; }
 .install { background: #f7f6fd; }
 .install-lead p { max-width: 21em; }
-.install-lead .btn { margin-top: 28px; font-size: 15px; }
 .agents { display: flex; align-items: center; gap: 26px; }
 .agents button {
   display: flex;
@@ -331,6 +330,7 @@ h3 { font-size: 19px; margin-top: 32px; }
 .timeline ul { display: grid; gap: 6px; padding-left: 1.15em; list-style: disc; color: var(--muted); line-height: 1.75; }
 .timeline li::marker { color: #aaa4bf; }
 #manual { scroll-margin-top: 24px; }
+#manual .btn { margin-bottom: 20px; font-size: 15px; text-decoration: none; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 22px; margin-bottom: 17px; color: var(--muted); }
 .faq summary { padding: 24px 0; }
 .faq details:first-child summary { padding-top: 10px; }
@@ -406,7 +406,6 @@ footer a:hover:not(.brand) { color: var(--deep); }
   .player { grid-row: 2; }
   #feedback-steps { margin-top: 0; }
   .install-lead p { max-width: 34em; }
-  .install-lead .btn { margin-top: 20px; }
   h2 { font-size: 34px; }
 }
 @media (min-width: 621px) and (max-width: 710px) {
