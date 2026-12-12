@@ -217,6 +217,9 @@ h2 { font-size: clamp(36px, 3.3vw, 48px); letter-spacing: -.035em; line-height: 
 .player { position: relative; border-radius: 18px; box-shadow: 0 0 0 1px #352c6914, 0 14px 40px -20px #39298444; }
 .player video { display: block; width: 100%; height: auto; border-radius: inherit; background: #f7f6fd; scroll-margin-top: min(18vh, 144px); }
 .player video::cue { background-color: #171720; color: white; text-shadow: 0 1px 2px #000; }
+@media (scripting: none) {
+  .player video { background: #f7f6fd url("media/annotation-to-ai.webp") center / cover; }
+}
 .play-video { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; border-radius: inherit; color: #fff; }
 .play-video .icon {
   width: clamp(36px, 11%, 78px);

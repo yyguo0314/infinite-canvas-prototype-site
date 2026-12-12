@@ -162,7 +162,7 @@
         <h2 id="feedback-title" data-en="Turn feedback into edits">让 AI 按批注改稿</h2>
         <ol id="feedback-steps">
           <li><span data-en="In the prototype, choose “Annotate” or press ">在生成的原型里点「批注」或按 </span><kbd>A</kbd><span data-en=". Select “Save destination”, write your feedback, and save it.">。选中「加入收藏」，写下要求并保存。</span></li>
-          <li data-en="Open the annotation history and select “Copy for AI”.">打开「批注记录」，点「复制给 AI」。</li>
+          <li data-en="Open “Notes” and select “Copy for AI”.">打开「批注记录」，点「复制给 AI」。</li>
           <li data-en="Open the prototype file with your AI assistant. Paste the feedback into the chat and send it.">用 AI 助手打开原型文件，在对话里粘贴批注并发送。</li>
           <li data-en="Open the revised prototype and check that the new red “Save this place” button still saves the destination.">在新版原型里点「收藏此地」，确认换成红色按钮后仍能收藏。</li>
         </ol>
@@ -170,8 +170,9 @@
       <div class="player">
         <video id="feedback-video" controls playsinline preload="none" width="1920" height="1080"
                aria-labelledby="feedback-title" aria-describedby="feedback-steps"
-               poster="site/media/annotation-to-ai.webp" src="site/media/annotation-to-ai.mp4">
-          <a href="site/media/annotation-to-ai.mp4" data-en="Download the feedback demo video">下载批注改稿演示视频</a>
+               data-poster="site/media/annotation-to-ai.webp" data-en-poster="site/media/annotation-to-ai-en.webp"
+               src="site/media/annotation-to-ai.mp4" data-en-src="site/media/annotation-to-ai-en.mp4">
+          <a href="site/media/annotation-to-ai.mp4" data-en-href="site/media/annotation-to-ai-en.mp4" data-en="Download the feedback demo video">下载批注改稿演示视频</a>
         </video>
         <button type="button" class="play-video" aria-label="播放批注改稿演示，25 秒" data-en-aria-label="Play the 25-second demo of AI applying feedback" aria-controls="feedback-video" hidden>
           <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
@@ -286,7 +287,7 @@
         </details>
         <details>
           <summary data-en="Can I keep editing an existing prototype?">能在已有原型上继续修改吗？</summary>
-          <p><span data-en="Yes. Open the prototype with your AI assistant, paste the feedback from the annotation history into the chat, and send it. Each note identifies the screen and element to edit. ">可以。用 AI 助手打开原型文件，把从「批注记录」复制的内容粘贴到对话里并发送。批注会带上页面和元素信息，方便助手找到要改的位置。</span><a href="#feedback-video" data-en="Watch the feedback demo">观看批注改稿演示</a><span data-en=".">。</span></p>
+          <p><span data-en="Yes. Open the prototype file in your AI assistant. In the prototype, open “Notes” and select “Copy for AI”. Paste the notes into the chat and send them. Each note identifies the screen and element to edit. ">可以。用 AI 助手打开原型文件，把从「批注记录」复制的内容粘贴到对话里并发送。批注会带上页面和元素信息，方便助手找到要改的位置。</span><a href="#feedback-video" data-en="Watch the feedback demo">观看批注改稿演示</a><span data-en=".">。</span></p>
         </details>
       </div>
     </section>

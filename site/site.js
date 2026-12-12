@@ -12,7 +12,7 @@
     const zh = node.textContent;
     translations.push(() => { node.textContent = t(zh, node.dataset.en); });
   }
-  for (const name of ['aria-label', 'title', 'placeholder', 'content']) {
+  for (const name of ['aria-label', 'title', 'placeholder', 'content', 'src', 'href']) {
     for (const node of document.querySelectorAll(`[data-en-${name}]`)) {
       const zh = node.getAttribute(name);
       const en = node.getAttribute(`data-en-${name}`);
@@ -85,14 +85,14 @@
 
   const video = document.querySelector('#feedback-video');
   const playButton = document.querySelector('.play-video');
-  // Native cues also work when the site is opened directly from a file URL.
+  // Both videos have on-screen instructions. Keep English subtitles optional.
   if (window.VTTCue && video.addTextTrack) {
     const subtitles = video.addTextTrack('subtitles', 'English', 'en');
     subtitles.mode = 'disabled';
     for (const [start, end, text] of [
       [0, 3.3, 'Press A and select the save button.'],
-      [3.3, 7.5, '“Use a red, rounded ‘Save this place’ button.”'],
-      [7.5, 11.8, 'Open history and click “Copy for AI”.'],
+      [3.3, 7.5, 'Use “Save this place” on a red, pill-shaped button.'],
+      [7.5, 11.8, 'Open “Notes” and click “Copy for AI”.'],
       [11.8, 16.3, 'Paste the note into the AI chat and send it.'],
       [16.3, 19.5, 'AI updates the button in travel.html.'],
       [19.5, 22, 'Compare the two buttons.'],
@@ -100,11 +100,14 @@
     ]) {
       subtitles.addCue(new VTTCue(start, end, text));
     }
-    document.addEventListener('site-languagechange', () => { subtitles.mode = t('disabled', 'showing'); });
   }
-  // Leave native controls available when JavaScript is disabled.
-  video.controls = false;
-  playButton.hidden = false;
+  // Choose the poster after resolving the language to avoid fetching both images.
+  function showPoster() {
+    video.poster = t(video.dataset.poster, video.dataset.enPoster);
+    video.controls = false;
+    playButton.hidden = false;
+  }
+
   function playFeedback(event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     playButton.hidden = true;
@@ -173,5 +176,7 @@
   try { saved = localStorage.getItem(languageKey); } catch { /* Use the system language. */ }
   language.value = saved === 'zh-CN' || saved === 'en' ? saved : 'system';
   applyLanguage();
+  showPoster();
+  document.addEventListener('site-languagechange', showPoster);
   language.closest('label').hidden = false;
 })();
