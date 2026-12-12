@@ -174,8 +174,27 @@
     'HR', 'KBD', 'LI', 'OL', 'P', 'PRE', 'SPAN', 'STRONG', 'SUMMARY', 'TABLE', 'TBODY', 'TD', 'TH', 'THEAD', 'TR', 'UL'
   ]);
 
-  function appendReleaseNotes(target, source, releaseUrl) {
-    for (const node of source.childNodes) {
+  function releaseSections(html) {
+    // Keep GitHub's markup in an inert template until the selected section is copied.
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const sections = new Map();
+    let blocks;
+    for (const block of template.content.children) {
+      const heading = block.matches('h2') ? block :
+        block.matches('.markdown-heading') && block.querySelector(':scope > h2');
+      if (heading) {
+        blocks = [];
+        sections.set(heading.textContent.trim(), blocks);
+      } else {
+        blocks?.push(block);
+      }
+    }
+    return sections;
+  }
+
+  function appendReleaseNotes(target, nodes, releaseUrl) {
+    for (const node of nodes) {
       if (node.nodeType === Node.TEXT_NODE) {
         target.append(node.textContent);
         continue;
@@ -191,7 +210,7 @@
           if (url.protocol === 'https:' || url.protocol === 'http:') element.href = url.href;
         } catch { /* Leave malformed links as text. */ }
       }
-      appendReleaseNotes(element, node, releaseUrl);
+      appendReleaseNotes(element, node.childNodes, releaseUrl);
       target.append(element);
     }
   }
@@ -219,13 +238,22 @@
     item.append(heading);
 
     if (release.notes) {
-      // Parse in an inert template and copy only supported markup into the page.
-      const template = document.createElement('template');
-      template.innerHTML = release.notes;
+      const sections = releaseSections(release.notes);
       const notes = document.createElement('div');
       notes.className = 'release-notes';
-      appendReleaseNotes(notes, template.content, link.href);
-      if (notes.textContent.trim()) item.append(notes);
+      const translateNotes = () => {
+        notes.replaceChildren();
+        appendReleaseNotes(notes, sections.get(t('简体中文', 'English')) || [], link.href);
+        if (!notes.textContent.trim()) {
+          const source = document.createElement('a');
+          source.href = link.href;
+          source.textContent = t('在 GitHub 查看发布说明', 'View release notes on GitHub');
+          notes.replaceChildren(source);
+        }
+      };
+      translateNotes();
+      translations.push(translateNotes);
+      item.append(notes);
     }
     return item;
   }
