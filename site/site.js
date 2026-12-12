@@ -169,6 +169,85 @@
     });
   });
 
+  const releaseNoteTags = new Set([
+    'A', 'BLOCKQUOTE', 'BR', 'CODE', 'DEL', 'DETAILS', 'DIV', 'EM', 'H4', 'H5', 'H6',
+    'HR', 'KBD', 'LI', 'OL', 'P', 'PRE', 'SPAN', 'STRONG', 'SUMMARY', 'TABLE', 'TBODY', 'TD', 'TH', 'THEAD', 'TR', 'UL'
+  ]);
+
+  function appendReleaseNotes(target, source, releaseUrl) {
+    for (const node of source.childNodes) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        target.append(node.textContent);
+        continue;
+      }
+      if (node.namespaceURI !== 'http://www.w3.org/1999/xhtml') continue;
+      const tag = /^H[1-3]$/.test(node.tagName) ? 'H4' : node.tagName;
+      if (!releaseNoteTags.has(tag)) continue;
+
+      const element = document.createElement(tag);
+      if (tag === 'A' && node.hasAttribute('href')) {
+        try {
+          const url = new URL(node.getAttribute('href'), releaseUrl);
+          if (url.protocol === 'https:' || url.protocol === 'http:') element.href = url.href;
+        } catch { /* Leave malformed links as text. */ }
+      }
+      appendReleaseNotes(element, node, releaseUrl);
+      target.append(element);
+    }
+  }
+
+  function renderRelease(release, index) {
+    const item = document.createElement('li');
+    const date = document.createElement('time');
+    date.dateTime = release.date;
+    const published = new Date(release.date);
+    const translateDate = () => {
+      const day = published.toLocaleDateString(document.documentElement.lang, { dateStyle: 'long' });
+      date.textContent = index === 0 ? t('最新版本 · ', 'Latest · ') + day : day;
+    };
+    translateDate();
+    translations.push(translateDate);
+    item.append(date);
+
+    const heading = document.createElement('h3');
+    const link = document.createElement('a');
+    if (index === 0) link.id = 'skill-version';
+    link.href = release.url;
+    const title = release.title.trim();
+    link.textContent = title.includes(release.tag) ? title : [release.tag, title].filter(Boolean).join(' · ');
+    heading.append(link);
+    item.append(heading);
+
+    if (release.notes) {
+      // Parse in an inert template and copy only supported markup into the page.
+      const template = document.createElement('template');
+      template.innerHTML = release.notes;
+      const notes = document.createElement('div');
+      notes.className = 'release-notes';
+      appendReleaseNotes(notes, template.content, link.href);
+      if (notes.textContent.trim()) item.append(notes);
+    }
+    return item;
+  }
+
+  function showReleases() {
+    const releases = window.siteReleases;
+    const timeline = document.querySelector('#release-timeline');
+    if (releases?.length) {
+      timeline.replaceChildren(...releases.map(renderRelease));
+      timeline.hidden = false;
+      return;
+    }
+
+    const status = document.querySelector('#release-status');
+    const message = releases
+      ? ['GitHub 暂无已发布的版本。', 'No releases have been published on GitHub yet.']
+      : ['暂时无法加载更新日志，可在 GitHub 查看。', 'Release notes are unavailable here. View them on GitHub.'];
+    const translateStatus = () => { status.textContent = t(...message); };
+    translateStatus();
+    translations.push(translateStatus);
+  }
+
   let saved;
   try { saved = localStorage.getItem(languageKey); } catch { /* Use the system language. */ }
   language.value = saved === 'zh-CN' || saved === 'en' ? saved : 'system';
@@ -176,4 +255,5 @@
   showPoster();
   document.addEventListener('site-languagechange', showPoster);
   language.closest('label').hidden = false;
+  showReleases();
 })();

@@ -299,7 +299,8 @@ h3 { font-size: 19px; margin-top: 32px; }
 .prompt button { margin-top: 6px; color: var(--deep); }
 .prompt button:hover { text-decoration: underline; }
 .changelog { border-bottom: 1px solid var(--line); }
-.timeline { margin: 0; padding: 0; list-style: none; }
+#release-status { margin-top: 0; }
+.timeline { margin: 0; padding: 0; list-style: none; overflow-wrap: anywhere; }
 .timeline > li { position: relative; padding-left: 30px; }
 .timeline > li:not(:last-child) { padding-bottom: 38px; }
 .timeline > li:not(:last-child)::before {
@@ -324,11 +325,16 @@ h3 { font-size: 19px; margin-top: 32px; }
 }
 .timeline > li:first-child::after { background: var(--purple); border-color: var(--purple); }
 .timeline time { color: var(--muted); font-size: 14px; font-weight: 600; line-height: 25px; font-variant-numeric: tabular-nums; }
-.timeline > li:first-child :is(time, #skill-version) { color: var(--deep); }
+.timeline > li:first-child time { color: var(--deep); }
 .timeline h3 { margin: 7px 0 10px; font-size: 21px; }
-.timeline h3:first-child { margin-top: 0; }
-.timeline ul { display: grid; gap: 6px; padding-left: 1.15em; list-style: disc; color: var(--muted); line-height: 1.75; }
-.timeline li::marker { color: #aaa4bf; }
+.timeline h3 a:hover, .timeline h3 a:focus-visible { color: var(--deep); text-decoration: underline; }
+.release-notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; color: var(--muted); line-height: 1.75; }
+.release-notes :is(h4, h5, h6, ol, ul, pre) { margin: 0; }
+.release-notes :is(ol, ul) { display: grid; gap: 6px; padding-left: 1.35em; }
+.release-notes li::marker { color: #aaa4bf; }
+.release-notes a { color: var(--deep); text-decoration: underline; }
+.release-notes pre { white-space: pre-wrap; }
+.release-notes table { display: block; overflow-x: auto; }
 #manual { scroll-margin-top: 24px; }
 #manual .btn { margin-bottom: 20px; font-size: 15px; text-decoration: none; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 22px; margin-bottom: 17px; color: var(--muted); }
@@ -441,7 +447,7 @@ footer a:hover:not(.brand) { color: var(--deep); }
   .play-video span { font-size: 11px; }
   .timeline > li { padding-left: 24px; }
   .timeline h3 { font-size: 19px; }
-  .timeline ul { font-size: 15px; }
+  .release-notes { font-size: 15px; }
   .feature-list a { gap: 11px; font-size: 15px; }
   h2 { font-size: 31px; }
   .agents { gap: 0; justify-content: space-between; }

@@ -26,16 +26,21 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Prepare website with released demo components
+      - name: Prepare website with release notes and demo components
         id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           sh site/sync-demo.sh
+          node --check site/site.js
           node --check assets/flows.js
+          node --check assets/releases.js
           if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
             base=https://yyguo0314.github.io/infinite-canvas-prototype-site
             if curl -fsS "$base/assets/flows.js" | cmp -s - assets/flows.js &&
-               curl -fsS "$base/assets/flows.css" | cmp -s - assets/flows.css; then
-              echo "Demo unchanged"
+               curl -fsS "$base/assets/flows.css" | cmp -s - assets/flows.css &&
+               curl -fsS "$base/assets/releases.js" | cmp -s - assets/releases.js; then
+              echo "Demo and release notes unchanged"
               exit 0
             fi
           fi

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/flows.css">
   <link rel="stylesheet" href="site/site.css">
   <link rel="stylesheet" href="site/demo.css">
+  <script defer src="assets/releases.js"></script>
   <script defer src="site/site.js"></script>
   <script defer src="assets/flows.js"></script>
   <script defer src="site/demo.js"></script>
@@ -236,35 +237,10 @@
         <h2 id="changelog-title" data-en="Changelog">更新日志</h2>
         <p class="hint"><a href="https://github.com/yyguo0314/infinite-canvas-prototype/releases" data-en="Browse releases and downloads">查看历史版本和安装包</a></p>
       </div>
-      <ol class="timeline">
-        <li>
-          <h3><span id="skill-version" data-en="v1.0.0 (upcoming)">v1.0.0（待发布）</span> · <span data-en="Flow filters and responsive previews">流程筛选与多尺寸预览</span></h3>
-          <ul>
-            <li data-en="Select a flow on the canvas to dim unrelated connections and check each transition.">在画布中选择一条业务流程，其他连线会淡化，方便逐步核对页面跳转。</li>
-            <li data-en="Switch between phone sizes and web breakpoints in preview to check line breaks and button spacing.">单屏预览支持切换手机尺寸和网页断点，可直接检查文字换行和按钮间距。</li>
-          </ul>
-        </li>
-        <li>
-          <time datetime="2026-12-12" data-en="December 12, 2026">2026 年 12 月 12 日</time>
-          <h3 data-en="Screen groups and guided tours">画布分组与流程导览</h3>
-          <ul>
-            <li data-en="Group screens in the page list. Click a connection on the canvas to highlight both ends.">页面目录支持分组。点击画布连线，跳转的起点和终点会同时高亮。</li>
-            <li data-en="Follow a step-by-step tour in preview. Click an empty area to highlight available controls.">单屏预览新增分步导览，点击空白处可高亮当前可用的控件。</li>
-            <li data-en="Retry a failed load from the new error state.">新增错误状态，加载失败后可以重试。</li>
-            <li data-en="Include additions, changes, and removals in the exported Markdown product summary.">导出的 Markdown 产品摘要可包含本轮新增、调整和移除的内容。</li>
-            <li data-en="Use the new embedding script to check that the components in your HTML file are up to date before sharing it.">新增组件内嵌脚本，可在交付前检查 HTML 文件中的组件是否已同步。</li>
-            <li data-en="Fixed markers drifting while scrolling. Markers now hide when their targets leave the viewport.">修复滚动时标记错位的问题，目标离开可视区域后自动隐藏标记。</li>
-          </ul>
-        </li>
-        <li>
-          <time datetime="2026-12-11" data-en="December 11, 2026">2026 年 12 月 11 日</time>
-          <h3 data-en="Single-file interactive prototypes">单文件交互原型</h3>
-          <ul>
-            <li data-en="Put multiple screens in one HTML file. Pan and zoom on the canvas or preview one screen at a time.">把多个页面放进一个 HTML 文件，支持画布平移、缩放和单屏预览。</li>
-            <li data-en="Keep changes in sync across screens and simulate empty and loading states.">操作结果可跨页同步，也能模拟暂无数据和正在加载的场景。</li>
-          </ul>
-        </li>
-      </ol>
+      <div>
+        <p class="hint" id="release-status" role="status"></p>
+        <ol class="timeline" id="release-timeline" hidden></ol>
+      </div>
     </section>
 
     <section class="wrap faq" id="faq" aria-labelledby="faq-title">
@@ -279,7 +255,7 @@
           <a class="btn primary" href="https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download skill ZIP">下载 Skill 压缩包（ZIP）</span></a>
           <p><span data-en="Move the entire extracted ">把解压后的 </span><code>infinite-canvas-prototype</code><span data-en=" folder into your assistant’s global skills directory. Make sure the folder directly contains "> 整个文件夹放进对应的全局技能目录。确认文件夹内直接包含 </span><code>SKILL.md</code><span data-en=", ">、</span><code>assets/</code><span data-en=", and "> 和 </span><code>scripts/</code><span data-en=", then restart your assistant.">，再重新打开助手。</span></p>
           <dl><dt>Codex</dt><dd><code>~/.agents/skills/</code></dd><dt>Claude Code</dt><dd><code>~/.claude/skills/</code></dd><dt>Cursor</dt><dd><code>~/.cursor/skills/</code></dd></dl>
-          <p><span data-en="To update, back up your changes and replace the old folder with the new one. Starting with v1.0.0, open ">更新时，先备份自己的改动，再用新版文件夹替换旧版。从 v1.0.0 起，可在 </span><code>SKILL.md</code><span data-en=" and check "> 开头的 </span><code>metadata.version</code><span data-en=" at the top for the version. The script that embeds components during prototyping requires Node.js."> 查看版本。生成原型时，内嵌组件的脚本需要 Node.js。</span></p>
+          <p><span data-en="To update, back up your changes and replace the old folder with the new one. Open ">更新时，先备份自己的改动，再用新版文件夹替换旧版。可在 </span><code>SKILL.md</code><span data-en=" and check "> 开头的 </span><code>metadata.version</code><span data-en=" at the top for the version. The script that embeds components during prototyping requires Node.js."> 查看版本。生成原型时，内嵌组件的脚本需要 Node.js。</span></p>
         </details>
         <details>
           <summary data-en="Do I need the skill to view a prototype?">查看原型也需要安装 Skill 吗？</summary>
