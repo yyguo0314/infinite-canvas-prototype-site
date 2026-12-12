@@ -166,6 +166,8 @@
   color: #595967;
   background: #f6f6f8;
 }
+.filters:lang(en) { gap: 5px; }
+.filters:lang(en) button { flex: 1 0 auto; font-size: 11px; white-space: nowrap; }
 .filters button[aria-pressed=true] { background: var(--purple); color: white; }
 .filters button:hover:not([aria-pressed=true]) { color: var(--deep); background: #efeaff; }
 .scroll-area { flex: 1; overflow: auto; scrollbar-width: none; min-height: 0; }
@@ -321,7 +323,7 @@
 [data-view="play"] .frame { margin-top: 0; }
 [data-view="play"] .viewport { cursor: default; }
 .tour { position: absolute; top: 4px; left: 0; right: 0; z-index: 2; padding: 4px 6px 4px 14px; color: var(--deep); border-radius: 12px; gap: 6px; }
-.tour button { width: 28px; height: 28px; border-radius: 8px; }
+.tour button { flex: none; width: 28px; height: 28px; border-radius: 8px; }
 .tour button:hover { background: #f3eeff; }
 @media (max-width: 1160px) {
   .try-pointer { left: -12px; top: 247px; }
@@ -335,6 +337,6 @@
   .try-pointer { display: none; }
   .demo-tools .screen-switch { margin-left: 0; padding-left: 0; }
   .demo-tools .screen-switch::before { display: none; }
-  .tour { font-size: 13px; }
+  .tour { font-size: 13px; max-width: calc(100% - 24px); }
 }
 

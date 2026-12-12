@@ -4,19 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Infinite Canvas — 无限画布交互原型 Skill</title>
-  <meta name="description" content="用 Infinite Canvas 让 Codex、Claude Code 和 Cursor 生成可交互的单文件 HTML 原型。体验旅行 App，观看如何在原型上写批注、复制给 AI 并核对修改结果。">
+  <title data-en="Infinite Canvas — Interactive prototyping skill for AI assistants">Infinite Canvas — 无限画布交互原型 Skill</title>
+  <meta name="description" content="用 Infinite Canvas 让 Codex、Claude Code 和 Cursor 生成可交互的单文件 HTML 原型。体验旅行 App，观看如何在原型上写批注、复制给 AI 并核对修改结果。"
+        data-en-content="Build interactive HTML prototypes with Codex, Claude Code, or Cursor. Try the travel app and see how to annotate a prototype, send feedback to AI, and check the changes.">
   <link rel="icon" href="site/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="site/fonts/display.woff2" crossorigin>
   <link rel="stylesheet" href="assets/flows.css">
   <link rel="stylesheet" href="site/site.css">
   <link rel="stylesheet" href="site/demo.css">
+  <script defer src="site/site.js"></script>
   <script defer src="assets/flows.js"></script>
   <script defer src="site/demo.js"></script>
-  <script defer src="site/site.js"></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 5.5a1.5 1.5 0 0 1 2.3-1.3l11 6.5a1.5 1.5 0 0 1 0 2.6l-11 6.5A1.5 1.5 0 0 1 6 18.5Z"/></symbol>
@@ -47,70 +49,84 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a href="#top" class="brand"><img src="site/mark.svg" width="40" height="30" alt="">Infinite Canvas</a>
-      <nav id="navigation" aria-label="主导航">
-        <a href="#demo">交互演示</a>
-        <a href="#features">核心功能</a>
-        <a href="#install">安装与更新</a>
-        <a href="#changelog">更新日志</a>
-        <a href="#faq">常见问题</a>
+      <nav id="navigation" aria-label="主导航" data-en-aria-label="Main navigation">
+        <a href="#demo" data-en="Demo">交互演示</a>
+        <a href="#features" data-en="Features">核心功能</a>
+        <a href="#install" data-en="Install">安装与更新</a>
+        <a href="#changelog" data-en="Changelog">更新日志</a>
+        <a href="#faq" data-en="FAQ">常见问题</a>
         <a href="https://github.com/yyguo0314/infinite-canvas-prototype" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
       </nav>
-      <a class="btn dark" href="https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip" data-download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 Skill</a>
+      <div class="topbar-actions">
+        <label class="language" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+          <span aria-hidden="true" data-en="EN">中文</span>
+          <select id="language" aria-label="网站语言" data-en-aria-label="Site language">
+            <option value="system" data-en="Use system language">跟随系统</option>
+            <option value="zh-CN" lang="zh-CN">简体中文</option>
+            <option value="en" lang="en">English</option>
+          </select>
+        </label>
+        <a class="btn dark" href="https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip" data-download aria-label="下载 Skill" data-en-aria-label="Download skill"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download skill">下载 Skill</span></a>
+      </div>
       <button type="button" class="menu-btn" aria-controls="navigation" aria-expanded="false" aria-label="打开导航"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </header>
   <main>
     <div class="board">
       <section class="intro" aria-labelledby="title">
-        <h1 id="title">一句话，生成<span class="selection">交互原型<i></i><i></i><i></i><i></i><svg aria-hidden="true"><use href="#i-pointer"/></svg></span></h1>
-        <p>专为 AI 助手打造的无限画布 Skill。<span>一个 HTML 文件，就能演示完整流程。</span></p>
+        <h1 id="title"><span data-en="From prompt to ">一句话，生成</span><span class="selection"><span data-en="prototype">交互原型</span><i></i><i></i><i></i><i></i><svg aria-hidden="true"><use href="#i-pointer"/></svg></span></h1>
+        <p><span data-en="Give your AI assistant an infinite canvas. ">专为 AI 助手打造的无限画布 Skill。</span><span data-en="Try the entire flow in one interactive HTML file.">一个 HTML 文件，就能演示完整流程。</span></p>
         <div class="hero-buttons">
-          <a class="btn primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>快速安装</a>
-          <a class="btn outline" href="#demo" data-tour><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>体验演示</a>
-          <a class="watch" href="#feedback-video"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>看 AI 按批注改稿</a>
+          <a class="btn primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Quick install">快速安装</span></a>
+          <a class="btn outline" href="#demo" data-tour><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span data-en="Try the demo">体验演示</span></a>
+          <a class="watch" href="#feedback-video"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-en="Watch AI apply feedback">看 AI 按批注改稿</span></a>
         </div>
-        <ul class="compatibility" aria-label="支持的 AI 编程助手">
+        <ul class="compatibility" aria-label="支持的 AI 编程助手" data-en-aria-label="Supported AI coding assistants">
           <li><img src="site/images/codex.svg" alt="">Codex</li>
           <li><img src="site/images/claude.svg" alt="">Claude Code</li>
           <li><img src="site/images/cursor.svg" alt="">Cursor</li>
         </ul>
       </section>
-      <section class="demo" id="demo" aria-label="旅行应用的可交互原型" data-view="canvas">
+      <section class="demo" id="demo" aria-label="旅行应用的可交互原型" data-en-aria-label="Interactive travel app prototype" data-view="canvas">
         <div class="tour" hidden>
           <span id="tour-text" aria-live="polite"></span>
-          <button type="button" aria-label="结束导览"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+          <button type="button" aria-label="结束导览" data-en-aria-label="End tour"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
         <div class="viewport">
           <div class="stage">
             <svg id="flow-svg"><defs><marker id="dot" markerWidth="10" markerHeight="10" refX="5" refY="5"><circle cx="5" cy="5" r="3" fill="white" stroke="#8058fc" stroke-width="1.5"/></marker></defs></svg>
             <div class="frame" data-frame="discover">
-              <h2><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg>探索首页</h2>
+              <h2><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg><span data-en="Explore">探索首页</span></h2>
               <div class="phone" data-screen-id="discover">
-                <div class="app-heading"><strong>探索世界</strong><img class="avatar" src="site/images/avatar.webp" width="34" height="34" alt=""></div>
-                <label class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="搜索目的地" aria-label="搜索目的地"></label>
-                <div class="filters" role="group" aria-label="目的地分类">
-                  <button type="button" aria-pressed="true">推荐</button><button type="button" aria-pressed="false">山川</button><button type="button" aria-pressed="false">海滨</button><button type="button" aria-pressed="false">小镇</button>
+                <div class="app-heading"><strong data-en="Explore the world">探索世界</strong><img class="avatar" src="site/images/avatar.webp" width="34" height="34" alt=""></div>
+                <label class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="搜索目的地" data-en-placeholder="Search destinations" aria-label="搜索目的地" data-en-aria-label="Search destinations"></label>
+                <div class="filters" role="group" aria-label="目的地分类" data-en-aria-label="Destination categories">
+                  <button type="button" data-filter="all" aria-pressed="true" data-en="For you">推荐</button>
+                  <button type="button" data-filter="mountains" aria-pressed="false" data-en="Mountains">山川</button>
+                  <button type="button" data-filter="coast" aria-pressed="false" data-en="Coast">海滨</button>
+                  <button type="button" data-filter="towns" aria-pressed="false" data-en="Towns">小镇</button>
                 </div>
                 <div class="places scroll-area"></div>
                 <div class="app-nav"></div>
               </div>
             </div>
             <div class="frame" data-frame="detail">
-              <h2><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg>目的地详情</h2>
+              <h2><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg><span data-en="Destination details">目的地详情</span></h2>
               <div class="phone" data-screen-id="detail">
                 <div class="scenery" data-proto-el="cover">
                   <img id="landscape" src="site/images/braies.webp" alt="布莱埃斯湖" fetchpriority="high">
-                  <button type="button" class="round back" aria-label="返回探索首页" data-nav="discover"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+                  <button type="button" class="round back" aria-label="返回探索首页" data-en-aria-label="Back to Explore" data-nav="discover"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
                   <button type="button" class="round save" data-proto-el="heart" aria-label="收藏此目的地"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
                 </div>
                 <div class="detail-info"></div>
               </div>
             </div>
             <div class="frame" data-frame="saved">
-              <h2><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg>我的收藏</h2>
+              <h2><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg><span data-en="Saved places">我的收藏</span></h2>
               <div class="phone" data-screen-id="saved">
                 <div class="app-heading">
-                  <strong>我的收藏</strong>
+                  <strong data-en="Saved places">我的收藏</strong>
                   <button type="button" id="switch-layout" aria-label="切换到列表布局"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
                 </div>
                 <div class="save-count" aria-live="polite"></div>
@@ -118,24 +134,24 @@
                 <div class="app-nav"></div>
               </div>
             </div>
-            <div class="try-pointer" aria-hidden="true"><svg><use href="#i-pointer"/></svg><span>点击试试</span></div>
+            <div class="try-pointer" aria-hidden="true"><svg><use href="#i-pointer"/></svg><span data-en="Try it">点击试试</span></div>
           </div>
         </div>
-        <div class="demo-tools" role="group" aria-label="演示工具">
+        <div class="demo-tools" role="group" aria-label="演示工具" data-en-aria-label="Demo controls">
           <div class="view-switch">
-            <button type="button" data-mode="canvas" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>画布</button>
-            <button type="button" data-mode="play" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>预览</button>
+            <button type="button" data-mode="canvas" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span data-en="Canvas">画布</span></button>
+            <button type="button" data-mode="play" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-en="Preview">预览</span></button>
           </div>
           <div class="zoom">
-            <button type="button" data-zoom="out" aria-label="缩小"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
-            <button type="button" data-zoom="actual" title="恢复默认比例">100%</button>
-            <button type="button" data-zoom="in" aria-label="放大"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-            <button type="button" data-zoom="fit" title="适配画布" aria-label="适配画布"><svg class="icon" aria-hidden="true"><use href="#i-fit"/></svg></button>
+            <button type="button" data-zoom="out" aria-label="缩小" data-en-aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <button type="button" data-zoom="actual" title="恢复默认比例" data-en-title="Reset zoom">100%</button>
+            <button type="button" data-zoom="in" aria-label="放大" data-en-aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <button type="button" data-zoom="fit" title="适配画布" data-en-title="Fit to canvas" aria-label="适配画布" data-en-aria-label="Fit to canvas"><svg class="icon" aria-hidden="true"><use href="#i-fit"/></svg></button>
           </div>
-          <div class="screen-switch" role="group" aria-label="切换预览页面">
-            <button type="button" data-nav="discover">探索</button><button type="button" data-nav="detail">详情</button><button type="button" data-nav="saved">收藏</button>
+          <div class="screen-switch" role="group" aria-label="切换预览页面" data-en-aria-label="Switch preview screen">
+            <button type="button" data-nav="discover" data-en="Explore">探索</button><button type="button" data-nav="detail" data-en="Details">详情</button><button type="button" data-nav="saved" data-en="Saved">收藏</button>
           </div>
-          <button type="button" class="reset" aria-label="重置旅行演示" title="重置演示"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
+          <button type="button" class="reset" aria-label="重置旅行演示" data-en-aria-label="Reset travel demo" title="重置演示" data-en-title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
         </div>
         <noscript>请启用 JavaScript 体验交互演示。仍可直接下载 Skill。</noscript>
       </section>
@@ -143,21 +159,21 @@
 
     <section class="wrap feedback" id="feedback" aria-labelledby="feedback-title">
       <div class="feedback-guide">
-        <h2 id="feedback-title">让 AI 按批注改稿</h2>
+        <h2 id="feedback-title" data-en="Turn feedback into edits">让 AI 按批注改稿</h2>
         <ol id="feedback-steps">
-          <li>在生成的原型里点「批注」或按 <kbd>A</kbd>。选中「加入收藏」，写下要求并保存。</li>
-          <li>打开「批注记录」，点「复制给 AI」。</li>
-          <li>用 AI 助手打开原型文件，在对话里粘贴批注并发送。</li>
-          <li>在新版原型里点「收藏此地」，确认换成红色按钮后仍能收藏。</li>
+          <li><span data-en="In the prototype, choose “Annotate” or press ">在生成的原型里点「批注」或按 </span><kbd>A</kbd><span data-en=". Select “Save destination”, write your feedback, and save it.">。选中「加入收藏」，写下要求并保存。</span></li>
+          <li data-en="Open the annotation history and select “Copy for AI”.">打开「批注记录」，点「复制给 AI」。</li>
+          <li data-en="Open the prototype file with your AI assistant. Paste the feedback into the chat and send it.">用 AI 助手打开原型文件，在对话里粘贴批注并发送。</li>
+          <li data-en="Open the revised prototype and check that the new red “Save this place” button still saves the destination.">在新版原型里点「收藏此地」，确认换成红色按钮后仍能收藏。</li>
         </ol>
       </div>
       <div class="player">
         <video id="feedback-video" controls playsinline preload="none" width="1920" height="1080"
                aria-labelledby="feedback-title" aria-describedby="feedback-steps"
                poster="site/media/annotation-to-ai.webp" src="site/media/annotation-to-ai.mp4">
-          <a href="site/media/annotation-to-ai.mp4">下载批注改稿演示视频</a>
+          <a href="site/media/annotation-to-ai.mp4" data-en="Download the feedback demo video">下载批注改稿演示视频</a>
         </video>
-        <button type="button" class="play-video" aria-label="播放批注改稿演示，25 秒" aria-controls="feedback-video" hidden>
+        <button type="button" class="play-video" aria-label="播放批注改稿演示，25 秒" data-en-aria-label="Play the 25-second demo of AI applying feedback" aria-controls="feedback-video" hidden>
           <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
           <span>0:25</span>
         </button>
@@ -166,23 +182,23 @@
 
     <section class="wrap features" id="features" aria-labelledby="feature-title">
       <div>
-        <h2 id="feature-title">核心功能</h2>
-        <p>选择一项，在旅行 App 里试一试。</p>
+        <h2 id="feature-title" data-en="Features">核心功能</h2>
+        <p data-en="Pick a feature to try in the travel app.">选择一项，在旅行 App 里试一试。</p>
       </div>
       <div class="feature-list">
         <a href="#demo" data-tour="flow">
           <svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>
-          <span><strong>页面流转</strong>从「探索」打开目的地详情。桌面端还能点击画布连线，定位跳转的起点和终点。</span>
+          <span><strong data-en="Screen flows">页面流转</strong><span data-en="Open a destination from Explore. On desktop, click a connection on the canvas to highlight where the transition starts and ends.">从「探索」打开目的地详情。桌面端还能点击画布连线，定位跳转的起点和终点。</span></span>
           <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
         </a>
         <a href="#demo" data-tour="play">
           <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-          <span><strong>单屏预览</strong>像使用手机 App 一样，搜索「富士山」或按「山川」「海滨」筛选目的地。</span>
+          <span><strong data-en="Single-screen preview">单屏预览</strong><span data-en="Try the app one screen at a time. Search for “Mount Fuji” or filter destinations by Mountains or Coast.">像使用手机 App 一样，搜索「富士山」或按「山川」「海滨」筛选目的地。</span></span>
           <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
         </a>
         <a href="#demo" data-tour="save">
           <svg class="icon" aria-hidden="true"><use href="#i-layer"/></svg>
-          <span><strong>跨页同步</strong>点一下详情页的爱心，「探索」里的收藏标记和「我的收藏」列表会一起更新。</span>
+          <span><strong data-en="Shared state across screens">跨页同步</strong><span data-en="Tap the heart on the details screen. The heart in Explore and the list in Saved places update together.">点一下详情页的爱心，「探索」里的收藏标记和「我的收藏」列表会一起更新。</span></span>
           <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
         </a>
       </div>
@@ -191,25 +207,25 @@
     <section class="install" id="install" aria-labelledby="install-title">
       <div class="wrap install-inner">
         <div class="install-lead">
-          <h2 id="install-title">安装与更新</h2>
-          <p>选择你的 AI 助手，在终端运行命令即可全局安装。以后用同一条命令更新。</p>
-          <a class="btn primary" href="https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 Skill 压缩包</a>
+          <h2 id="install-title" data-en="Install and update">安装与更新</h2>
+          <p data-en="Choose your AI assistant and run the command in a terminal to install the skill globally. Run it again to update.">选择你的 AI 助手，在终端运行命令即可全局安装。以后用同一条命令更新。</p>
+          <a class="btn primary" href="https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download skill ZIP">下载 Skill 压缩包</span></a>
         </div>
         <div class="setup">
-          <div class="agents" role="group" aria-label="选择 AI 助手">
+          <div class="agents" role="group" aria-label="选择 AI 助手" data-en-aria-label="Choose an AI assistant">
             <button type="button" data-agent="codex" aria-pressed="true"><img src="site/images/codex.svg" alt="">Codex</button>
             <button type="button" data-agent="claude-code" aria-pressed="false"><img src="site/images/claude.svg" alt="">Claude Code</button>
             <button type="button" data-agent="cursor" aria-pressed="false"><img src="site/images/cursor.svg" alt="">Cursor</button>
           </div>
           <div class="command">
             <code id="install-command">npx skills@latest add https://github.com/yyguo0314/infinite-canvas-prototype/releases/latest/download/infinite-canvas-prototype.zip -g <span>-a codex --copy</span></code>
-            <button type="button" data-copy="install-command" aria-label="复制安装与更新命令"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button>
+            <button type="button" data-copy="install-command" aria-label="复制安装与更新命令" data-en-aria-label="Copy the install and update command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button>
           </div>
-          <p class="hint">运行命令需要 Node.js 22.20.0 或更高版本。也可选择<a href="#manual">手动安装</a>。</p>
-          <h3>新开一个对话，试试这条提示词</h3>
+          <p class="hint"><span data-en="This command requires Node.js 22.20.0 or later. You can also ">运行命令需要 Node.js 22.20.0 或更高版本。也可选择</span><a href="#manual" data-en="install manually">手动安装</a><span data-en=".">。</span></p>
+          <h3 data-en="Try this prompt in a new chat">新开一个对话，试试这条提示词</h3>
           <div class="prompt">
-            <p id="first-prompt">使用 infinite-canvas-prototype，帮我做一个旅行 App 的交互原型。包含探索首页、目的地详情和我的收藏。支持搜索和分类筛选，收藏与取消收藏要在三个页面同步。交付一个能直接用浏览器打开的 HTML 文件。</p>
-            <button type="button" data-copy="first-prompt" aria-label="复制提示词"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制提示词</span></button>
+            <p id="first-prompt" data-en="Use infinite-canvas-prototype to build an interactive travel app prototype with three screens — Explore, Destination details, and Saved places. Include search and category filters. When I save or remove a place, update all three screens. Deliver a single HTML file I can open directly in a browser.">使用 infinite-canvas-prototype，帮我做一个旅行 App 的交互原型。包含探索首页、目的地详情和我的收藏。支持搜索和分类筛选，收藏与取消收藏要在三个页面同步。交付一个能直接用浏览器打开的 HTML 文件。</p>
+            <button type="button" data-copy="first-prompt" aria-label="复制提示词" data-en-aria-label="Copy prompt"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制提示词</span></button>
           </div>
         </div>
       </div>
@@ -217,60 +233,60 @@
 
     <section class="wrap changelog" id="changelog" aria-labelledby="changelog-title">
       <div>
-        <h2 id="changelog-title">更新日志</h2>
-        <p class="hint"><a href="https://github.com/yyguo0314/infinite-canvas-prototype/releases">查看历史版本和安装包</a></p>
+        <h2 id="changelog-title" data-en="Changelog">更新日志</h2>
+        <p class="hint"><a href="https://github.com/yyguo0314/infinite-canvas-prototype/releases" data-en="Browse releases and downloads">查看历史版本和安装包</a></p>
       </div>
       <ol class="timeline">
         <li>
-          <h3><span id="skill-version">v1.0.0（待发布）</span> · 流程筛选与多尺寸预览</h3>
+          <h3><span id="skill-version" data-en="v1.0.0 (upcoming)">v1.0.0（待发布）</span> · <span data-en="Flow filters and responsive previews">流程筛选与多尺寸预览</span></h3>
           <ul>
-            <li>在画布中选择一条业务流程，其他连线会淡化，方便逐步核对页面跳转。</li>
-            <li>单屏预览支持切换手机尺寸和网页断点，可直接检查文字换行和按钮间距。</li>
+            <li data-en="Select a flow on the canvas to dim unrelated connections and check each transition.">在画布中选择一条业务流程，其他连线会淡化，方便逐步核对页面跳转。</li>
+            <li data-en="Switch between phone sizes and web breakpoints in preview to check line breaks and button spacing.">单屏预览支持切换手机尺寸和网页断点，可直接检查文字换行和按钮间距。</li>
           </ul>
         </li>
         <li>
-          <time datetime="2026-12-12">2026 年 12 月 12 日</time>
-          <h3>画布分组与流程导览</h3>
+          <time datetime="2026-12-12" data-en="December 12, 2026">2026 年 12 月 12 日</time>
+          <h3 data-en="Screen groups and guided tours">画布分组与流程导览</h3>
           <ul>
-            <li>页面目录支持分组。点击画布连线，跳转的起点和终点会同时高亮。</li>
-            <li>单屏预览新增分步导览，点击空白处可高亮当前可用的控件。</li>
-            <li>新增错误状态，加载失败后可以重试。</li>
-            <li>导出的 Markdown 产品摘要可包含本轮新增、调整和移除的内容。</li>
-            <li>新增组件内嵌脚本，可在交付前检查 HTML 文件中的组件是否已同步。</li>
-            <li>修复滚动时标记错位的问题，目标离开可视区域后自动隐藏标记。</li>
+            <li data-en="Group screens in the page list. Click a connection on the canvas to highlight both ends.">页面目录支持分组。点击画布连线，跳转的起点和终点会同时高亮。</li>
+            <li data-en="Follow a step-by-step tour in preview. Click an empty area to highlight available controls.">单屏预览新增分步导览，点击空白处可高亮当前可用的控件。</li>
+            <li data-en="Retry a failed load from the new error state.">新增错误状态，加载失败后可以重试。</li>
+            <li data-en="Include additions, changes, and removals in the exported Markdown product summary.">导出的 Markdown 产品摘要可包含本轮新增、调整和移除的内容。</li>
+            <li data-en="Use the new embedding script to check that the components in your HTML file are up to date before sharing it.">新增组件内嵌脚本，可在交付前检查 HTML 文件中的组件是否已同步。</li>
+            <li data-en="Fixed markers drifting while scrolling. Markers now hide when their targets leave the viewport.">修复滚动时标记错位的问题，目标离开可视区域后自动隐藏标记。</li>
           </ul>
         </li>
         <li>
-          <time datetime="2026-12-11">2026 年 12 月 11 日</time>
-          <h3>单文件交互原型</h3>
+          <time datetime="2026-12-11" data-en="December 11, 2026">2026 年 12 月 11 日</time>
+          <h3 data-en="Single-file interactive prototypes">单文件交互原型</h3>
           <ul>
-            <li>把多个页面放进一个 HTML 文件，支持画布平移、缩放和单屏预览。</li>
-            <li>操作结果可跨页同步，也能模拟暂无数据和正在加载的场景。</li>
+            <li data-en="Put multiple screens in one HTML file. Pan and zoom on the canvas or preview one screen at a time.">把多个页面放进一个 HTML 文件，支持画布平移、缩放和单屏预览。</li>
+            <li data-en="Keep changes in sync across screens and simulate empty and loading states.">操作结果可跨页同步，也能模拟暂无数据和正在加载的场景。</li>
           </ul>
         </li>
       </ol>
     </section>
 
     <section class="wrap faq" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">常见问题</h2>
+      <h2 id="faq-title" data-en="FAQ">常见问题</h2>
       <div>
         <details>
-          <summary>这个 Skill 适合谁？</summary>
-          <p>适合需要验证产品流程的产品经理、设计师和开发者。告诉 AI 助手需要哪些页面、点击后会发生什么，就能生成可操作的原型。</p>
+          <summary data-en="Who is this skill for?">这个 Skill 适合谁？</summary>
+          <p data-en="Product managers, designers, and developers can use it to test product flows. Tell your AI assistant which screens you need and what each click should do to get a working prototype.">适合需要验证产品流程的产品经理、设计师和开发者。告诉 AI 助手需要哪些页面、点击后会发生什么，就能生成可操作的原型。</p>
         </details>
         <details id="manual">
-          <summary>如何手动安装或更新？</summary>
-          <p>把解压后的 <code>infinite-canvas-prototype</code> 整个文件夹放进对应的全局技能目录。确认文件夹内直接包含 <code>SKILL.md</code>、<code>assets/</code> 和 <code>scripts/</code>，再重新打开助手。</p>
+          <summary data-en="How do I install or update the skill manually?">如何手动安装或更新？</summary>
+          <p><span data-en="Move the entire extracted ">把解压后的 </span><code>infinite-canvas-prototype</code><span data-en=" folder into your assistant’s global skills directory. Make sure the folder directly contains "> 整个文件夹放进对应的全局技能目录。确认文件夹内直接包含 </span><code>SKILL.md</code><span data-en=", ">、</span><code>assets/</code><span data-en=", and "> 和 </span><code>scripts/</code><span data-en=", then restart your assistant.">，再重新打开助手。</span></p>
           <dl><dt>Codex</dt><dd><code>~/.agents/skills/</code></dd><dt>Claude Code</dt><dd><code>~/.claude/skills/</code></dd><dt>Cursor</dt><dd><code>~/.cursor/skills/</code></dd></dl>
-          <p>更新时，先备份自己的改动，再用新版文件夹替换旧版。从 v1.0.0 起，可在 <code>SKILL.md</code> 开头的 <code>metadata.version</code> 查看版本。生成原型时，内嵌组件的脚本需要 Node.js。</p>
+          <p><span data-en="To update, back up your changes and replace the old folder with the new one. Starting with v1.0.0, open ">更新时，先备份自己的改动，再用新版文件夹替换旧版。从 v1.0.0 起，可在 </span><code>SKILL.md</code><span data-en=" and check "> 开头的 </span><code>metadata.version</code><span data-en=" at the top for the version. The script that embeds components during prototyping requires Node.js."> 查看版本。生成原型时，内嵌组件的脚本需要 Node.js。</span></p>
         </details>
         <details>
-          <summary>查看原型也需要安装 Skill 吗？</summary>
-          <p>不需要。把生成的 HTML 文件发给对方，用现代浏览器打开就能操作，无需另外安装工具或启动服务。</p>
+          <summary data-en="Do I need the skill to view a prototype?">查看原型也需要安装 Skill 吗？</summary>
+          <p data-en="No. Share the generated HTML file. Anyone can open it in a modern browser without installing tools or running a server.">不需要。把生成的 HTML 文件发给对方，用现代浏览器打开就能操作，无需另外安装工具或启动服务。</p>
         </details>
         <details>
-          <summary>能在已有原型上继续修改吗？</summary>
-          <p>可以。用 AI 助手打开原型文件，把从「批注记录」复制的内容粘贴到对话里并发送。批注会带上页面和元素信息，方便助手找到要改的位置。<a href="#feedback-video">观看批注改稿演示</a>。</p>
+          <summary data-en="Can I keep editing an existing prototype?">能在已有原型上继续修改吗？</summary>
+          <p><span data-en="Yes. Open the prototype with your AI assistant, paste the feedback from the annotation history into the chat, and send it. Each note identifies the screen and element to edit. ">可以。用 AI 助手打开原型文件，把从「批注记录」复制的内容粘贴到对话里并发送。批注会带上页面和元素信息，方便助手找到要改的位置。</span><a href="#feedback-video" data-en="Watch the feedback demo">观看批注改稿演示</a><span data-en=".">。</span></p>
         </details>
       </div>
     </section>
@@ -279,7 +295,7 @@
     <a href="#top" class="brand"><img src="site/mark.svg" width="32" height="24" alt="">Infinite Canvas</a>
     <a href="https://github.com/yyguo0314/infinite-canvas-prototype" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
     <a href="https://github.com/yyguo0314/infinite-canvas-prototype/blob/main/SKILL.md" target="_blank" rel="noopener">SKILL.md <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
-    <a href="#top">回到顶部 <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    <a href="#top"><span data-en="Back to top">回到顶部</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
   </footer>
   <div id="notice" role="status" aria-live="polite" hidden></div>
 </body>

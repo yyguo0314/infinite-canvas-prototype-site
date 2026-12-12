@@ -4,6 +4,12 @@
 
 安装包由 [主仓库](https://github.com/yyguo0314/infinite-canvas-prototype) 发布。下载按钮直接指向最新 Release。官网推送到 main 时，GitHub Actions 从安装包提取 flows.css 和 flows.js，随官网一起部署到 Pages。每小时第 23 分钟检查一次组件变化，有变化才重新部署。也可以手动运行 Publish website。
 
+## 中英文切换
+
+顶部的地球图标可选择「跟随系统」「简体中文」或「English」。默认按浏览器首选语言显示，中文（`zh` 和 `zh-*`）使用简体中文，其他语言使用英文。手动选择会保存在当前浏览器，切回「跟随系统」会清除该偏好。禁用本地存储时，手动选择仅对当前页面生效。
+
+静态中文保留在 HTML 中，英文写在纯文本元素的 `data-en` 或对应的 `data-en-aria-label` 等属性中。动态提示和演示文案分别在 `site.js`、`demo.js` 中维护。更新批注演示视频时，请同步核对 `site.js` 中英文字幕的时间点。
+
 ## 素材
 
 - 旅行示例采用 [Unsplash 授权](https://unsplash.com/license) 的照片。布莱埃斯湖由 [Pietro De Grandi](https://unsplash.com/photos/T7K4aEPoGGk) 和 [Finge Holden](https://unsplash.com/photos/NwJ-bJk4VRE) 拍摄。其他图片来自 [Jack Ward](https://unsplash.com/photos/rknrvCrfS1k)、[Takashi Miyazaki](https://unsplash.com/photos/_VCtujeQNSY)、[Giovanni Nicolini](https://unsplash.com/photos/_hfK_ybZ0as)、[Kevin McMahon](https://unsplash.com/photos/yM1OJiSMTPo) 和 [Chi Nguyen Phung](https://unsplash.com/photos/J1m0-Tg0xNQ)。
