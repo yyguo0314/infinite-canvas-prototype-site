@@ -70,6 +70,7 @@
   const agents = document.querySelectorAll('[data-agent]');
   const command = document.querySelector('#install-command');
   const notice = document.querySelector('#notice');
+  let track;
   let dismiss, noticeMessage;
 
   function notify(zh, en) {
@@ -118,15 +119,17 @@
   document.querySelectorAll('a[href="#feedback-video"]').forEach(link => link.addEventListener('click', playFeedback));
 
   agents.forEach(button => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
     agents.forEach(agent => agent.setAttribute('aria-pressed', String(button === agent)));
     command.querySelector('span').textContent = `-a ${button.dataset.agent} --copy`;
+    track?.('agent_select', { agent: button.dataset.agent });
   }));
 
   // File URLs and non-secure hosts may not expose the Clipboard API.
   async function copy(node) {
     try {
       await navigator.clipboard.writeText(node.textContent);
-      return true;
+      return 'clipboard';
     } catch {
       const range = document.createRange();
       range.selectNodeContents(node);
@@ -136,7 +139,7 @@
       try {
         if (document.execCommand('copy')) {
           selection.removeAllRanges();
-          return true;
+          return 'selection';
         }
       } catch { /* Keep the text selected for manual copying. */ }
       return false;
@@ -153,7 +156,13 @@
       label.textContent = timer ? t('已复制', 'Copied') : original;
     }
     document.addEventListener('site-languagechange', updateLabel);
+    function copyDetails() {
+      const details = { site_language: document.documentElement.lang };
+      if (!prompt) details.agent = document.querySelector('[data-agent][aria-pressed="true"]').dataset.agent;
+      return details;
+    }
     button.addEventListener('click', async () => {
+      const initial = track && copyDetails();
       const copied = await copy(document.getElementById(button.dataset.copy));
       if (!copied) return notify('已选中文字，请手动复制', 'Text selected. Copy it manually.');
       clearTimeout(timer);
@@ -166,6 +175,8 @@
         icon.setAttribute('href', '#i-copy');
       }, 1800);
       updateLabel();
+      // The selection fallback copies the current DOM, which may have changed during the permission prompt.
+      track?.(prompt ? 'prompt_copy' : 'install_copy', copied === 'selection' ? copyDetails() : initial);
     });
   });
 
@@ -284,4 +295,60 @@
   document.addEventListener('site-languagechange', showPoster);
   language.closest('label').hidden = false;
   showReleases();
+
+  // Only load the Google tag on this project, never on local previews or sibling Pages sites.
+  const page = new URL(document.querySelector('link[rel="canonical"]').href);
+  if (location.origin !== page.origin || ![page.pathname, page.pathname + 'index.html'].includes(location.pathname)) return;
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+
+  // Enhanced measurement reads these search terms directly, even with a custom page_location.
+  const query = new URLSearchParams(location.search);
+  if ([...query.keys()].some(key => /^(q|s|search|query|keyword)$/i.test(key))) return;
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign']) {
+    const value = query.get(key);
+    if (value && /^[a-z][a-z0-9_-]{0,63}$/i.test(value)) page.searchParams.set(key, value);
+  }
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    try { window.dataLayer.push(arguments); } catch { /* Analytics must not interrupt the site. */ }
+  }
+  window.gtag = gtag;
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('set', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    cookie_path: page.pathname,
+    page_location: page.href,
+    page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+  });
+  // This tag already configures GA4 and sends the initial page_view.
+  gtag('js', new Date());
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5HCPSJNT';
+  document.head.append(tag);
+
+  track = (name, params) => gtag('event', name, { site_language: document.documentElement.lang, ...params });
+  document.querySelectorAll('[data-install-source]').forEach(link => {
+    link.addEventListener('click', () => track('install_click', { entry_point: link.dataset.installSource }));
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      track('install_view');
+    });
+    observer.observe(command);
+  }
+
+  const demo = document.querySelector('#demo');
+  function firstInteraction(event) {
+    if (event.type === 'click' && !event.target.closest('.stage button, .demo-tools button, [data-flow-id], [data-flow-label]')) return;
+    if (event.type === 'keydown' && (!event.target.matches('[data-flow-id]') || !['Enter', ' '].includes(event.key))) return;
+    for (const type of ['click', 'keydown', 'input']) demo.removeEventListener(type, firstInteraction, true);
+    track('demo_interact');
+  }
+  for (const type of ['click', 'keydown', 'input']) demo.addEventListener(type, firstInteraction, true);
+  video.addEventListener('playing', () => track('video_play'), { once: true });
+  video.addEventListener('ended', () => track('video_complete'), { once: true });
 })();
